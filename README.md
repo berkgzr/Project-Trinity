@@ -38,6 +38,20 @@ Then open **http://localhost:3000** in your browser.
 | Segment | Customer Data Platform |
 | HubSpot | CRM & Marketing |
 | Intercom | Customer Messaging |
+| Drift | Live Chat & Chatbot |
+| Tawk.to | Live Chat & Chatbot |
+| Crisp | Live Chat & Chatbot |
+| LiveChat | Live Chat & Chatbot |
+| Zendesk Chat | Live Chat & Chatbot |
+| Freshchat | Live Chat & Chatbot |
+| Tidio | Live Chat & Chatbot |
+| Zoho SalesIQ | Live Chat & Chatbot |
+| Olark | Live Chat & Chatbot |
+| LivePerson | Live Chat & Chatbot |
+| Jetlink | Live Chat & Chatbot |
+| Alotech | Live Chat & Chatbot |
+| Cbot | Live Chat & Chatbot |
+| Insider One (MindBehind) | Live Chat & Chatbot |
 
 ---
 
@@ -71,6 +85,16 @@ Edit **`config/fingerprints.json`** and add a new entry. No code changes needed.
 | `cookieNames` | Cookie names (prefix matching supported, e.g. `AMCV_` matches `AMCV_abc123`) |
 | `domSelectors` | CSS selectors checked with `document.querySelector` |
 | `networkHosts` | Hostnames intercepted from all network requests |
+
+### Generic Chatbot Fallback (`Heuristic` method)
+
+After the fingerprint pass, if **no** known chat/chatbot platform was identified (nothing in the `Live Chat & Chatbot` or `Customer Messaging` categories), the detector runs a conservative, vendor-neutral DOM scan for generic live-chat/chatbot widget signatures (chat-specific `iframe` titles and dar class/id tokens like `chat-widget`, `livechat`, `chatbot`). If it matches, a synthetic detection is reported:
+
+```
+name: "Chatbot (vendor unknown)"   category: "Live Chat & Chatbot"   detectedBy: "Heuristic"
+```
+
+This answers "is there a chatbot?" even when the vendor can't be named. It is intentionally narrow to limit false positives, so an unusual/obfuscated widget can still be missed.
 
 ### Feature-Level Detection (optional `features` field)
 

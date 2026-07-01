@@ -239,6 +239,53 @@ async function detect(url) {
     }
   }
 
+  // ── Generic chatbot heuristic (vendor-agnostic fallback) ──────────────────
+  // If no known chat/chatbot platform was identified above, look for generic
+  // live-chat/chatbot widget signatures so we can still report that a chatbot
+  // exists even when the vendor cannot be identified. Kept deliberately
+  // conservative — only vendor-neutral but chat-specific tokens — to limit
+  // false positives (per the repo's specificity convention).
+  const CHAT_CATEGORIES = new Set(['Live Chat & Chatbot', 'Customer Messaging']);
+  const knownChatDetected = detections.some((d) => CHAT_CATEGORIES.has(d.category));
+  if (!knownChatDetected) {
+    const heuristicHit = await page.evaluate(() => {
+      const selectors = [
+        "iframe[title*='chat' i]",
+        "iframe[title*='messenger' i]",
+        "iframe[title*='chatbot' i]",
+        "[class*='chat-widget' i]",
+        "[id*='chat-widget' i]",
+        "[class*='livechat' i]",
+        "[id*='livechat' i]",
+        "[class*='chat-launcher' i]",
+        "[class*='chatbot' i]",
+        "[id*='chatbot' i]",
+        "[class*='web-messenger' i]",
+      ];
+      for (const sel of selectors) {
+        try {
+          if (document.querySelector(sel) !== null) return sel;
+        } catch (_) {}
+      }
+      return null;
+    });
+    if (heuristicHit) {
+      detections.push({
+        id: 'chatbot_unknown',
+        name: 'Chatbot (vendor unknown)',
+        category: 'Live Chat & Chatbot',
+        icon: null,
+        color: '#8A8A8A',
+        detectedBy: 'Heuristic',
+        scriptUrl: heuristicHit,
+        scriptOrder: null,
+        allMatches: [{ method: 'Heuristic', evidence: heuristicHit }],
+        features: null,
+        detectedAt: new Date().toISOString(),
+      });
+    }
+  }
+
   await browser.close();
 
   return {

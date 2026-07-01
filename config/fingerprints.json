@@ -657,5 +657,360 @@
         "[id*='intercom-frame']"
       ]
     }
+  },
+  {
+    "id": "drift",
+    "name": "Drift",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.drift.com/favicon.ico",
+    "color": "#3B5CFF",
+    "detectionRules": {
+      "scriptPatterns": [
+        "js\\.driftt\\.com",
+        "driftt\\.com/include"
+      ],
+      "jsVariables": [
+        "drift",
+        "driftt",
+        "window.drift"
+      ],
+      "cookieNames": [
+        "driftt_aid",
+        "drift_aid"
+      ],
+      "domSelectors": [
+        "#drift-frame-chat",
+        "#drift-frame-controller"
+      ],
+      "networkHosts": [
+        "js.driftt.com",
+        "api.drift.com",
+        "customer.driftt.com"
+      ]
+    }
+  },
+  {
+    "id": "tawk_to",
+    "name": "Tawk.to",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.tawk.to/favicon.ico",
+    "color": "#00B14F",
+    "detectionRules": {
+      "scriptPatterns": [
+        "embed\\.tawk\\.to"
+      ],
+      "jsVariables": [
+        "Tawk_API",
+        "Tawk_LoadStart"
+      ],
+      "cookieNames": [
+        "TawkConnectionTime",
+        "tawk_uuid_"
+      ],
+      "domSelectors": [],
+      "networkHosts": [
+        "embed.tawk.to",
+        "va.tawk.to"
+      ]
+    }
+  },
+  {
+    "id": "crisp",
+    "name": "Crisp",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://crisp.chat/favicon.ico",
+    "color": "#1972F5",
+    "detectionRules": {
+      "scriptPatterns": [
+        "client\\.crisp\\.chat"
+      ],
+      "jsVariables": [
+        "$crisp",
+        "CRISP_WEBSITE_ID"
+      ],
+      "cookieNames": [
+        "crisp-client/"
+      ],
+      "domSelectors": [
+        "#crisp-chatbox",
+        ".crisp-client"
+      ],
+      "networkHosts": [
+        "client.crisp.chat",
+        "go.crisp.chat"
+      ]
+    }
+  },
+  {
+    "id": "livechat",
+    "name": "LiveChat",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.livechat.com/favicon.ico",
+    "color": "#FF5100",
+    "detectionRules": {
+      "scriptPatterns": [
+        "cdn\\.livechatinc\\.com"
+      ],
+      "jsVariables": [
+        "LiveChatWidget",
+        "__lc",
+        "LC_API"
+      ],
+      "cookieNames": [
+        "__lc_cid",
+        "__lc_cst"
+      ],
+      "domSelectors": [
+        "#chat-widget-container"
+      ],
+      "networkHosts": [
+        "cdn.livechatinc.com",
+        "secure.livechatinc.com"
+      ]
+    }
+  },
+  {
+    "id": "zendesk_chat",
+    "name": "Zendesk Chat",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.zendesk.com/favicon.ico",
+    "color": "#17494D",
+    "detectionRules": {
+      "scriptPatterns": [
+        "v2\\.zopim\\.com",
+        "static\\.zdassets\\.com/ekr/snippet\\.js"
+      ],
+      "jsVariables": [
+        "$zopim",
+        "zE"
+      ],
+      "cookieNames": [
+        "__zlcmid"
+      ],
+      "domSelectors": [
+        ".zopim"
+      ],
+      "networkHosts": [
+        "v2.zopim.com",
+        "widget-mediator.zopim.com"
+      ]
+    }
+  },
+  {
+    "id": "freshchat",
+    "name": "Freshchat",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.freshworks.com/favicon.ico",
+    "color": "#2C5CC5",
+    "detectionRules": {
+      "scriptPatterns": [
+        "wchat\\.freshchat\\.com"
+      ],
+      "jsVariables": [
+        "fcWidget",
+        "fcWidgetMessengerConfig",
+        "fcSettings"
+      ],
+      "cookieNames": [
+        "fc_cwuid",
+        "fc_dmpid"
+      ],
+      "domSelectors": [
+        "#fc_frame"
+      ],
+      "networkHosts": [
+        "wchat.freshchat.com"
+      ]
+    }
+  },
+  {
+    "id": "tidio",
+    "name": "Tidio",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.tidio.com/favicon.ico",
+    "color": "#268AFF",
+    "detectionRules": {
+      "scriptPatterns": [
+        "code\\.tidio\\.co"
+      ],
+      "jsVariables": [
+        "tidioChatApi"
+      ],
+      "cookieNames": [],
+      "domSelectors": [
+        "#tidio-chat",
+        "#tidio-chat-iframe"
+      ],
+      "networkHosts": [
+        "code.tidio.co",
+        "socket.tidio.co"
+      ]
+    }
+  },
+  {
+    "id": "zoho_salesiq",
+    "name": "Zoho SalesIQ",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.zoho.com/favicon.ico",
+    "color": "#E42527",
+    "detectionRules": {
+      "scriptPatterns": [
+        "salesiq\\.zoho\\.com",
+        "salesiq\\.zohopublic\\.com"
+      ],
+      "jsVariables": [
+        "$zoho.salesiq"
+      ],
+      "cookieNames": [],
+      "domSelectors": [
+        ".zsiq_floatmain",
+        ".siqembed"
+      ],
+      "networkHosts": [
+        "salesiq.zoho.com",
+        "salesiq.zohopublic.com"
+      ]
+    }
+  },
+  {
+    "id": "olark",
+    "name": "Olark",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.olark.com/favicon.ico",
+    "color": "#52A6DD",
+    "detectionRules": {
+      "scriptPatterns": [
+        "static\\.olark\\.com"
+      ],
+      "jsVariables": [
+        "olark"
+      ],
+      "cookieNames": [
+        "hblid",
+        "olfsk",
+        "wcsid"
+      ],
+      "domSelectors": [
+        "#habla_beta_container_do_not_rely_on_div_classes_or_names"
+      ],
+      "networkHosts": [
+        "static.olark.com",
+        "chat.olark.com"
+      ]
+    }
+  },
+  {
+    "id": "liveperson",
+    "name": "LivePerson",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.liveperson.com/favicon.ico",
+    "color": "#1F49E0",
+    "detectionRules": {
+      "scriptPatterns": [
+        "lptag\\.liveperson\\.net",
+        "lpcdn\\.lpsnmedia\\.net"
+      ],
+      "jsVariables": [
+        "lpTag",
+        "lpMTagConfig"
+      ],
+      "cookieNames": [
+        "LPVID",
+        "LPSID-"
+      ],
+      "domSelectors": [],
+      "networkHosts": [
+        "lptag.liveperson.net",
+        "lpcdn.lpsnmedia.net"
+      ]
+    }
+  },
+  {
+    "id": "jetlink",
+    "name": "Jetlink",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://jetlink.io/favicon.ico",
+    "color": "#0A66C2",
+    "detectionRules": {
+      "scriptPatterns": [
+        "public\\.jetlink\\.io/Sdk/Jetlink\\.js",
+        "public\\.jetlink\\.io"
+      ],
+      "jsVariables": [
+        "Jetlink"
+      ],
+      "cookieNames": [
+        "Jetlink-Visitor-"
+      ],
+      "domSelectors": [
+        "iframe[id^='jetlinkWidgetFrame']"
+      ],
+      "networkHosts": [
+        "public.jetlink.io"
+      ]
+    }
+  },
+  {
+    "id": "alotech",
+    "name": "Alotech",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.alotech.com.tr/favicon.ico",
+    "color": "#2D9CDB",
+    "detectionRules": {
+      "scriptPatterns": [
+        "alo-tech\\.com"
+      ],
+      "jsVariables": [],
+      "cookieNames": [],
+      "domSelectors": [],
+      "networkHosts": [
+        "chatserver.alo-tech.com",
+        "chat.alo-tech.com"
+      ]
+    }
+  },
+  {
+    "id": "cbot",
+    "name": "Cbot",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://www.cbot.ai/favicon.ico",
+    "color": "#5B4CDB",
+    "detectionRules": {
+      "scriptPatterns": [
+        "cbot\\.ai",
+        "cbot\\.com\\.tr"
+      ],
+      "jsVariables": [],
+      "cookieNames": [],
+      "domSelectors": [],
+      "networkHosts": []
+    }
+  },
+  {
+    "id": "insider_one",
+    "name": "Insider One",
+    "category": "Live Chat & Chatbot",
+    "icon": "https://useinsider.com/favicon.ico",
+    "color": "#FF6B35",
+    "detectionRules": {
+      "scriptPatterns": [
+        "cdn\\.mindbehind\\.com",
+        "mindbehind\\.com"
+      ],
+      "jsVariables": [
+        "MindbehindSDK",
+        "MB_CLIENT",
+        "MB_TOKEN"
+      ],
+      "cookieNames": [],
+      "domSelectors": [
+        "#MB_WEBCHAT_WIDGET",
+        "#mwc-microwebchat"
+      ],
+      "networkHosts": [
+        "cdn.mindbehind.com",
+        "app.mindbehind.com"
+      ]
+    }
   }
 ]
